@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fff7eb">
+    <meta name="theme-color" content="#E6E6FA">
     <title>CraveKart | Indian street food, delivered</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -80,7 +80,7 @@
     <script>
         const dishes = [
             { id: 1, name: "Steamed chicken momos", category: "Momos", description: "Juicy chicken, ginger, house chilli chutney", price: 189, rating: "4.9", time: "18 min", tag: "Bestseller", image: "photo-1563245372-f21724e3856d" },
-            { id: 2, name: "Tandoori paneer momos", category: "Momos", description: "Smoky paneer, tandoori masala, mint dip", price: 169, rating: "4.8", time: "18 min", tag: "Veg favorite", image: "photo-1601050690597-df0568f70950" },
+            { id: 2, name: "Tandoori paneer momos", category: "Momos", description: "Smoky paneer, tandoori masala, mint dip", price: 169, rating: "4.8", time: "18 min", tag: "Veg favorite", image: "https://images.pexels.com/photos/41076413/pexels-photo-41076413.jpeg" },
             { id: 3, name: "Paneer tikka pizza", category: "Pizza", description: "Tandoori paneer, capsicum, onion, molten cheese", price: 279, rating: "4.8", time: "25 min", tag: "Popular", image: "photo-1579751626657-72bc17010498" },
             { id: 4, name: "Masala corn cheese pizza", category: "Pizza", description: "Sweet corn, green chilli, cheese, oregano", price: 249, rating: "4.7", time: "25 min", tag: "", image: "photo-1628840042765-356cda07504e" },
             { id: 5, name: "Aloo tikki street burger", category: "Burger", description: "Crispy potato patty, spicy chutneys, crunchy onion", price: 129, rating: "4.8", time: "15 min", tag: "Bestseller", image: "photo-1568901346375-23c9450c58cd" },
@@ -89,18 +89,42 @@
             { id: 8, name: "Loaded cheesy fries", category: "French Fries", description: "Crispy fries, cheese sauce, spring onion", price: 149, rating: "4.8", time: "14 min", tag: "", image: "photo-1630384060421-cb20d0e0649d" },
             { id: 9, name: "Veg hakka chowmein", category: "Chowmein", description: "Wok-tossed noodles, crunchy vegetables, soy", price: 149, rating: "4.8", time: "18 min", tag: "Street favorite", image: "photo-1585032226651-759b368d7246" },
             { id: 10, name: "Chilli garlic chicken chowmein", category: "Chowmein", description: "Smoky wok noodles, chicken, bold garlic chilli", price: 189, rating: "4.9", time: "20 min", tag: "", image: "photo-1569718212165-3a8278d5f624" },
-            { id: 11, name: "Crispy veg spring rolls", category: "Spring Rolls", description: "Cabbage, carrot, pepper, sweet chilli dip", price: 129, rating: "4.7", time: "15 min", tag: "Veg favorite", image: "photo-1601050690597-df0568f70950" },
-            { id: 12, name: "Spicy chicken spring rolls", category: "Spring Rolls", description: "Seasoned chicken, crunchy veg, chilli mayo", price: 169, rating: "4.8", time: "16 min", tag: "", image: "photo-1563245372-f21724e3856d" },
-            { id: 13, name: "Bombay masala sandwich", category: "Sandwich", description: "Potato masala, cucumber, chutney, toasted bread", price: 119, rating: "4.7", time: "12 min", tag: "", image: "photo-1528735602780-2552fd46c7af" },
-            { id: 14, name: "Grilled paneer tikka sandwich", category: "Sandwich", description: "Tandoori paneer, peppers, mint yoghurt", price: 169, rating: "4.8", time: "15 min", tag: "Popular", image: "photo-1528735602780-2552fd46c7af" },
+            { id: 11, name: "Crispy veg spring rolls", category: "Spring Rolls", description: "Cabbage, carrot, pepper, sweet chilli dip", price: 129, rating: "4.7", time: "15 min", tag: "Veg favorite", image: "https://images.pexels.com/photos/11041855/pexels-photo-11041855.jpeg" },
+            { id: 12, name: "Spicy chicken spring rolls", category: "Spring Rolls", description: "Seasoned chicken, crunchy veg, chilli mayo", price: 169, rating: "4.8", time: "16 min", tag: "", image: "https://images.pexels.com/photos/14849252/pexels-photo-14849252.jpeg" },
+            { id: 13, name: "Bombay masala sandwich", category: "Sandwich", description: "Potato masala, cucumber, chutney, toasted bread", price: 119, rating: "4.7", time: "12 min", tag: "", image: "https://images.pexels.com/photos/36268518/pexels-photo-36268518.jpeg" },
+            { id: 14, name: "Grilled paneer tikka sandwich", category: "Sandwich", description: "Tandoori paneer, peppers, mint yoghurt", price: 169, rating: "4.8", time: "15 min", tag: "Popular", image: "https://images.pexels.com/photos/36268517/pexels-photo-36268517.jpeg" },
             { id: 15, name: "Mango kesar lassi", category: "Cold Drinks", description: "Chilled mango, creamy yoghurt, a pinch of kesar", price: 89, rating: "4.9", time: "5 min", tag: "Cool favorite", image: "photo-1570197788417-0e82375c9371" },
-            { id: 16, name: "Nimbu masala soda", category: "Cold Drinks", description: "Fresh lime, fizz, kala namak, roasted jeera", price: 69, rating: "4.7", time: "5 min", tag: "Refreshing", image: "photo-1544145945-f90425340c7e" }
+            { id: 16, name: "Nimbu masala soda", category: "Cold Drinks", description: "Fresh lime, fizz, kala namak, roasted jeera", price: 69, rating: "4.7", time: "5 min", tag: "Refreshing", image: "photo-1544145945-f90425340c7e" },
+            { id: 17, name: "Kurkure momos", category: "Momos", description: "Crispy fried momos tossed in tangy chilli masala", price: 199, rating: "4.9", time: "20 min", tag: "Crunchy favorite", image: "https://images.pexels.com/photos/39328833/pexels-photo-39328833.jpeg" },
+            { id: 18, name: "Paneer momos", category: "Momos", description: "Soft dumplings filled with spiced paneer and herbs", price: 159, rating: "4.7", time: "18 min", tag: "Veg favorite", image: "https://images.pexels.com/photos/28445589/pexels-photo-28445589.jpeg" },
+            { id: 19, name: "Marinated momos", category: "Momos", description: "Juicy momos coated in our smoky tandoori marinade", price: 189, rating: "4.8", time: "20 min", tag: "Chef's pick", image: "https://images.pexels.com/photos/18803174/pexels-photo-18803174.jpeg" },
+            { id: 20, name: "Fanta", category: "Cold Drinks", description: "Chilled orange soda, bright, bubbly and refreshing", price: 40, rating: "4.6", time: "5 min", tag: "Chilled", image: "https://images.pexels.com/photos/34993951/pexels-photo-34993951.jpeg" },
+            { id: 21, name: "Thums Up", category: "Cold Drinks", description: "Bold, fizzy cola served ice cold", price: 40, rating: "4.7", time: "5 min", tag: "Chilled", image: "https://images.pexels.com/photos/27693022/pexels-photo-27693022.jpeg" },
+            { id: 22, name: "Coca-Cola", category: "Cold Drinks", description: "Classic, crisp cola served chilled", price: 40, rating: "4.7", time: "5 min", tag: "Classic", image: "https://images.pexels.com/photos/35020136/pexels-photo-35020136.jpeg" },
+            { id: 23, name: "Diet Coke", category: "Cold Drinks", description: "Light, refreshing cola with a crisp finish", price: 45, rating: "4.6", time: "5 min", tag: "Zero sugar", image: "photo-1492558830530-c134e4d828fc" },
+            { id: 24, name: "Chilli potato", category: "Potato Specials", description: "Crispy potato bites tossed with chilli garlic sauce", price: 149, rating: "4.8", time: "18 min", tag: "Street favorite", image: "https://images.pexels.com/photos/11485199/pexels-photo-11485199.jpeg" },
+            { id: 25, name: "Honey chilli potato", category: "Potato Specials", description: "Crisp potatoes glazed with honey, sesame and chilli", price: 169, rating: "4.9", time: "18 min", tag: "Sweet & spicy", image: "https://images.pexels.com/photos/28490824/pexels-photo-28490824.jpeg" },
+            { id: 26, name: "Mint juice", category: "Juices", description: "Fresh mint, lime and a cool splash of sweetness", price: 79, rating: "4.7", time: "5 min", tag: "Freshly made", image: "https://images.pexels.com/photos/33116728/pexels-photo-33116728.jpeg" },
+            { id: 27, name: "Garlic bread", category: "Garlic Bread", description: "Toasted bread brushed with garlic butter and herbs", price: 119, rating: "4.7", time: "15 min", tag: "Oven baked", image: "https://images.pexels.com/photos/37043987/pexels-photo-37043987.jpeg" },
+            { id: 28, name: "Cheese garlic bread", category: "Garlic Bread", description: "Warm garlic bread loaded with gooey melted cheese", price: 159, rating: "4.9", time: "16 min", tag: "Cheesy favorite", image: "https://images.pexels.com/photos/9951852/pexels-photo-9951852.jpeg" },
+            { id: 29, name: "Red sauce pasta", category: "Pasta", description: "Penne in tangy tomato sauce with herbs and parmesan", price: 199, rating: "4.8", time: "22 min", tag: "Italian favorite", image: "https://images.pexels.com/photos/39853057/pexels-photo-39853057.jpeg" },
+            { id: 30, name: "White sauce pasta", category: "Pasta", description: "Creamy white sauce pasta with vegetables and herbs", price: 219, rating: "4.9", time: "22 min", tag: "Creamy favorite", image: "https://images.pexels.com/photos/5175578/pexels-photo-5175578.jpeg" },
+            { id: 31, name: "Veg noodles", category: "Chinese Specials", description: "Wok-tossed noodles with crunchy vegetables and soy", price: 149, rating: "4.7", time: "18 min", tag: "Wok tossed", image: "https://images.pexels.com/photos/3926135/pexels-photo-3926135.jpeg" },
+            { id: 32, name: "Schezwan noodles", category: "Chinese Specials", description: "Spicy noodles tossed in bold Schezwan chilli sauce", price: 169, rating: "4.9", time: "18 min", tag: "A little heat", image: "https://images.pexels.com/photos/38579055/pexels-photo-38579055.jpeg" },
+            { id: 33, name: "Spring roll", category: "Chinese Specials", description: "Crispy golden vegetable rolls with sweet chilli dip", price: 129, rating: "4.7", time: "15 min", tag: "Crispy favorite", image: "https://images.pexels.com/photos/16976637/pexels-photo-16976637.jpeg" }
         ];
-        const categories = ["All", "Momos", "Pizza", "Burger", "French Fries", "Chowmein", "Spring Rolls", "Sandwich", "Cold Drinks"];
+        const categories = ["All", "Momos", "Pizza", "Burger", "French Fries", "Chowmein", "Spring Rolls", "Sandwich", "Cold Drinks", "Potato Specials", "Juices", "Garlic Bread", "Pasta", "Chinese Specials"];
         const cart = new Map();
         let activeCategory = "All";
         let searchTerm = "";
         const money = amount => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
+
+        function getDishImageUrl(image, width) {
+            if (image.startsWith("https://images.pexels.com/")) {
+                return `${image}?auto=compress&cs=tinysrgb&w=${width}`;
+            }
+            return `https://images.unsplash.com/${image}?auto=format&fit=crop&w=${width}&q=85`;
+        }
 
         function renderCategories() {
             document.getElementById("category-list").innerHTML = categories.map(category => `
@@ -114,7 +138,7 @@
             document.getElementById("empty-results").hidden = filtered.length !== 0;
             document.getElementById("food-grid").innerHTML = filtered.map(dish => `
                 <article class="food-card">
-                    <div class="food-image-wrap"><img class="food-image" src="https://images.unsplash.com/${dish.image}?auto=format&fit=crop&w=720&q=85" alt="${dish.name}" loading="lazy">${dish.tag ? `<span class="food-tag">${dish.tag}</span>` : ""}<span class="food-time">◷ ${dish.time}</span></div>
+                    <div class="food-image-wrap"><img class="food-image" src="${getDishImageUrl(dish.image, 720)}" alt="${dish.name}" loading="lazy">${dish.tag ? `<span class="food-tag">${dish.tag}</span>` : ""}<span class="food-time">◷ ${dish.time}</span></div>
                     <div class="food-details"><div class="food-title-row"><h3>${dish.name}</h3><span class="food-rating">★ ${dish.rating}</span></div><p>${dish.description}</p><div class="food-buy-row"><strong>${money(dish.price)}</strong><button class="add-button" type="button" data-add="${dish.id}" aria-label="Add ${dish.name} to cart">+</button></div></div>
                 </article>
             `).join("");
@@ -129,7 +153,7 @@
             document.getElementById("cart-heading-count").textContent = `${quantity} ${quantity === 1 ? "item" : "items"}`;
             document.getElementById("cart-items").innerHTML = entries.length ? entries.map(([id, count]) => {
                 const dish = dishes.find(item => item.id === id);
-                return `<div class="cart-item"><img src="https://images.unsplash.com/${dish.image}?auto=format&fit=crop&w=120&h=120&q=75" alt="" loading="lazy"><div class="cart-item-info"><strong>${dish.name}</strong><span>${money(dish.price)}</span></div><div class="quantity-control"><button type="button" data-change="${id}" data-delta="-1" aria-label="Remove one ${dish.name}">−</button><span>${count}</span><button type="button" data-change="${id}" data-delta="1" aria-label="Add one ${dish.name}">+</button></div></div>`;
+                return `<div class="cart-item"><img src="${getDishImageUrl(dish.image, 120)}" alt="" loading="lazy"><div class="cart-item-info"><strong>${dish.name}</strong><span>${money(dish.price)}</span></div><div class="quantity-control"><button type="button" data-change="${id}" data-delta="-1" aria-label="Remove one ${dish.name}">−</button><span>${count}</span><button type="button" data-change="${id}" data-delta="1" aria-label="Add one ${dish.name}">+</button></div></div>`;
             }).join("") : `<div class="cart-empty"><span aria-hidden="true">♧</span><strong>Your cart is feeling light</strong><p>Add something delicious to get started.</p></div>`;
             document.getElementById("cart-footer").hidden = quantity === 0;
             document.getElementById("cart-subtotal").textContent = money(subtotal);
