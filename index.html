@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f6f7f3">
-    <title>CraveKart | Good food, right on time</title>
+    <meta name="theme-color" content="#fff7eb">
+    <title>CraveKart | Indian street food, delivered</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -14,29 +14,29 @@
 <body>
     <header class="topbar">
         <a class="brand" href="#home" aria-label="CraveKart home"><span class="brand-mark">c</span> cravekart<span class="brand-period">.</span></a>
-        <div class="delivery-location"><span class="location-pin" aria-hidden="true">⌖</span><span><small>Delivering to</small><strong>Brooklyn, NY <span aria-hidden="true">⌄</span></strong></span></div>
-        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search dishes or restaurants" aria-label="Search dishes"></label>
+        <div class="delivery-location"><span class="location-pin" aria-hidden="true">⌖</span><span><small>Delivering to</small><strong>Bengaluru, Karnataka <span aria-hidden="true">⌄</span></strong></span></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search your cravings" aria-label="Search dishes"></label>
         <button class="cart-top" id="cart-jump" type="button" aria-label="Jump to your cart"><span aria-hidden="true">♧</span><span>Cart</span><span class="cart-count" id="cart-count">0</span></button>
     </header>
 
     <main id="home">
         <section class="welcome-row" aria-label="Welcome">
             <div class="welcome-copy">
-                <p class="eyebrow"><span></span> GOOD FOOD, GOOD MOOD</p>
-                <h1>Find your new<br><em>favorite bite.</em></h1>
-                <p class="welcome-description">Little treats, big cravings. Your neighborhood's best is just a few clicks away.</p>
-                <div class="delivery-note"><span aria-hidden="true">◷</span> At your door in <strong>20–35 min</strong><span class="note-divider"></span><span aria-hidden="true">✦</span> Free delivery over $25</div>
+                <p class="eyebrow"><span></span> STREET FOOD, MADE WITH LOVE</p>
+                <h1>Your cravings,<br><em>our kind of spice.</em></h1>
+                <p class="welcome-description">From steaming momos to masala fries, your favorite local flavors are just around the corner.</p>
+                <div class="delivery-note"><span aria-hidden="true">◷</span> Hot at your door in <strong>20–35 min</strong><span class="note-divider"></span><span aria-hidden="true">✦</span> Free delivery over ₹499</div>
             </div>
             <div class="welcome-photo" role="img" aria-label="Colorful spread of fresh food">
-                <div class="photo-tag"><span>✦</span> Made fresh, just for you</div>
-                <span class="photo-sticker">GOOD<br>THINGS<br>INSIDE</span>
+                <div class="photo-tag"><span>✦</span> Fresh off the tawa</div>
+                <span class="photo-sticker">FULL<br>ON<br>FLAVOUR</span>
             </div>
         </section>
 
         <div class="content-layout">
             <section class="menu-section" aria-labelledby="menu-heading">
                 <div class="section-heading">
-                    <div><p class="eyebrow">THE NEIGHBORHOOD FAVORITES</p><h2 id="menu-heading">What sounds good?</h2></div>
+                    <div><p class="eyebrow">YOUR STREET FOOD FAVORITES</p><h2 id="menu-heading">What are you craving?</h2></div>
                     <span class="dish-total" id="dish-total"></span>
                 </div>
                 <div class="category-list" id="category-list" aria-label="Filter by category"></div>
@@ -48,13 +48,13 @@
                 <div class="cart-heading"><h2 id="cart-heading">Your order</h2><span class="cart-heading-count" id="cart-heading-count">0 items</span></div>
                 <div class="cart-items" id="cart-items"><div class="cart-empty"><span aria-hidden="true">♧</span><strong>Your cart is feeling light</strong><p>Add something delicious to get started.</p></div></div>
                 <div class="cart-footer" id="cart-footer" hidden>
-                    <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
-                    <div class="cart-delivery"><span>Delivery</span><span id="delivery-cost">$2.99</span></div>
-                    <div class="cart-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+                    <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">₹0</strong></div>
+                    <div class="cart-delivery"><span>Delivery</span><span id="delivery-cost">₹39</span></div>
+                    <div class="cart-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
                     <button class="checkout-button" id="checkout-open" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
                     <p class="cart-footnote">Taxes calculated at checkout</p>
                 </div>
-                <div class="cart-perk" id="cart-perk"><span aria-hidden="true">✦</span><span>Add <strong id="perk-amount">$25.00</strong> more for <strong>free delivery</strong></span></div>
+                <div class="cart-perk" id="cart-perk"><span aria-hidden="true">✦</span><span>Add <strong id="perk-amount">₹499</strong> more for <strong>free delivery</strong></span></div>
             </aside>
         </div>
     </main>
@@ -65,9 +65,9 @@
         <form class="checkout-form" id="checkout-form">
             <div class="dialog-top"><div><p class="eyebrow">ALMOST THERE</p><h2 id="checkout-heading">Where to?</h2></div><button class="dialog-close" id="checkout-close" type="button" aria-label="Close checkout">×</button></div>
             <p class="dialog-summary" id="dialog-summary"></p>
-            <label>Your name<input name="name" autocomplete="name" placeholder="Alex Morgan" required></label>
-            <label>Delivery address<input name="address" autocomplete="street-address" placeholder="123 Main Street, Apt 4" required></label>
-            <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567" required></label>
+            <label>Your name<input name="name" autocomplete="name" placeholder="Priya Sharma" required></label>
+            <label>Delivery address<input name="address" autocomplete="street-address" placeholder="Flat, street, Bengaluru" required></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required></label>
             <button class="checkout-button" type="submit">Place demo order <span aria-hidden="true">→</span></button>
             <p class="demo-note">Demo checkout. No payment will be collected.</p>
         </form>
@@ -79,20 +79,28 @@
 
     <script>
         const dishes = [
-            { id: 1, name: "Crispy chicken burger", category: "Burgers", description: "Buttermilk chicken, slaw, house pickles", price: 13.5, rating: "4.9", time: "20 min", tag: "Bestseller", image: "photo-1568901346375-23c9450c58cd" },
-            { id: 2, name: "Margherita, wood-fired", category: "Pizza", description: "San Marzano tomato, fior di latte, basil", price: 16, rating: "4.8", time: "25 min", tag: "Fan favorite", image: "photo-1579751626657-72bc17010498" },
-            { id: 3, name: "Chili crunch dumplings", category: "Dumplings", description: "Pork & ginger, scallion, chili oil", price: 12, rating: "4.9", time: "18 min", tag: "", image: "photo-1563245372-f21724e3856d" },
-            { id: 4, name: "Green goddess bowl", category: "Salads", description: "Avocado, crispy chickpeas, herby dressing", price: 14.5, rating: "4.7", time: "15 min", tag: "Fresh pick", image: "photo-1512621776951-a57141f2eefd" },
-            { id: 5, name: "Truffle parmesan fries", category: "Sides", description: "Hand-cut potatoes, parmesan, truffle aioli", price: 8, rating: "4.8", time: "15 min", tag: "", image: "photo-1573080496219-bb080dd4f877" },
-            { id: 6, name: "Spicy miso ramen", category: "Noodles", description: "Slow-braised pork, jammy egg, chili tare", price: 17, rating: "4.9", time: "25 min", tag: "A little heat", image: "photo-1569718212165-3a8278d5f624" },
-            { id: 7, name: "Hot honey pepperoni", category: "Pizza", description: "Cup-and-char pepperoni, whipped ricotta", price: 18, rating: "4.8", time: "25 min", tag: "Popular", image: "photo-1628840042765-356cda07504e" },
-            { id: 8, name: "Smash burger & cheese", category: "Burgers", description: "Double patty, American cheese, secret sauce", price: 15, rating: "4.9", time: "20 min", tag: "", image: "photo-1550547660-d9450f859349" }
+            { id: 1, name: "Steamed chicken momos", category: "Momos", description: "Juicy chicken, ginger, house chilli chutney", price: 189, rating: "4.9", time: "18 min", tag: "Bestseller", image: "photo-1563245372-f21724e3856d" },
+            { id: 2, name: "Tandoori paneer momos", category: "Momos", description: "Smoky paneer, tandoori masala, mint dip", price: 169, rating: "4.8", time: "18 min", tag: "Veg favorite", image: "photo-1601050690597-df0568f70950" },
+            { id: 3, name: "Paneer tikka pizza", category: "Pizza", description: "Tandoori paneer, capsicum, onion, molten cheese", price: 279, rating: "4.8", time: "25 min", tag: "Popular", image: "photo-1579751626657-72bc17010498" },
+            { id: 4, name: "Masala corn cheese pizza", category: "Pizza", description: "Sweet corn, green chilli, cheese, oregano", price: 249, rating: "4.7", time: "25 min", tag: "", image: "photo-1628840042765-356cda07504e" },
+            { id: 5, name: "Aloo tikki street burger", category: "Burger", description: "Crispy potato patty, spicy chutneys, crunchy onion", price: 129, rating: "4.8", time: "15 min", tag: "Bestseller", image: "photo-1568901346375-23c9450c58cd" },
+            { id: 6, name: "Desi chicken zinger", category: "Burger", description: "Crispy chicken, pepper mayo, fresh lettuce", price: 199, rating: "4.9", time: "18 min", tag: "", image: "photo-1550547660-d9450f859349" },
+            { id: 7, name: "Peri peri masala fries", category: "French Fries", description: "Golden fries tossed in our fiery house masala", price: 99, rating: "4.7", time: "12 min", tag: "A little heat", image: "photo-1573080496219-bb080dd4f877" },
+            { id: 8, name: "Loaded cheesy fries", category: "French Fries", description: "Crispy fries, cheese sauce, spring onion", price: 149, rating: "4.8", time: "14 min", tag: "", image: "photo-1630384060421-cb20d0e0649d" },
+            { id: 9, name: "Veg hakka chowmein", category: "Chowmein", description: "Wok-tossed noodles, crunchy vegetables, soy", price: 149, rating: "4.8", time: "18 min", tag: "Street favorite", image: "photo-1585032226651-759b368d7246" },
+            { id: 10, name: "Chilli garlic chicken chowmein", category: "Chowmein", description: "Smoky wok noodles, chicken, bold garlic chilli", price: 189, rating: "4.9", time: "20 min", tag: "", image: "photo-1569718212165-3a8278d5f624" },
+            { id: 11, name: "Crispy veg spring rolls", category: "Spring Rolls", description: "Cabbage, carrot, pepper, sweet chilli dip", price: 129, rating: "4.7", time: "15 min", tag: "Veg favorite", image: "photo-1601050690597-df0568f70950" },
+            { id: 12, name: "Spicy chicken spring rolls", category: "Spring Rolls", description: "Seasoned chicken, crunchy veg, chilli mayo", price: 169, rating: "4.8", time: "16 min", tag: "", image: "photo-1563245372-f21724e3856d" },
+            { id: 13, name: "Bombay masala sandwich", category: "Sandwich", description: "Potato masala, cucumber, chutney, toasted bread", price: 119, rating: "4.7", time: "12 min", tag: "", image: "photo-1528735602780-2552fd46c7af" },
+            { id: 14, name: "Grilled paneer tikka sandwich", category: "Sandwich", description: "Tandoori paneer, peppers, mint yoghurt", price: 169, rating: "4.8", time: "15 min", tag: "Popular", image: "photo-1528735602780-2552fd46c7af" },
+            { id: 15, name: "Mango kesar lassi", category: "Cold Drinks", description: "Chilled mango, creamy yoghurt, a pinch of kesar", price: 89, rating: "4.9", time: "5 min", tag: "Cool favorite", image: "photo-1570197788417-0e82375c9371" },
+            { id: 16, name: "Nimbu masala soda", category: "Cold Drinks", description: "Fresh lime, fizz, kala namak, roasted jeera", price: 69, rating: "4.7", time: "5 min", tag: "Refreshing", image: "photo-1544145945-f90425340c7e" }
         ];
-        const categories = ["All", "Burgers", "Pizza", "Dumplings", "Salads", "Noodles", "Sides"];
+        const categories = ["All", "Momos", "Pizza", "Burger", "French Fries", "Chowmein", "Spring Rolls", "Sandwich", "Cold Drinks"];
         const cart = new Map();
         let activeCategory = "All";
         let searchTerm = "";
-        const money = amount => `$${amount.toFixed(2)}`;
+        const money = amount => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(amount);
 
         function renderCategories() {
             document.getElementById("category-list").innerHTML = categories.map(category => `
@@ -116,7 +124,7 @@
             const entries = [...cart.entries()];
             const quantity = entries.reduce((sum, [, count]) => sum + count, 0);
             const subtotal = entries.reduce((sum, [id, count]) => sum + dishes.find(dish => dish.id === id).price * count, 0);
-            const delivery = subtotal === 0 || subtotal >= 25 ? 0 : 2.99;
+            const delivery = subtotal === 0 || subtotal >= 499 ? 0 : 39;
             document.getElementById("cart-count").textContent = quantity;
             document.getElementById("cart-heading-count").textContent = `${quantity} ${quantity === 1 ? "item" : "items"}`;
             document.getElementById("cart-items").innerHTML = entries.length ? entries.map(([id, count]) => {
@@ -127,8 +135,8 @@
             document.getElementById("cart-subtotal").textContent = money(subtotal);
             document.getElementById("delivery-cost").textContent = delivery === 0 ? "Free" : money(delivery);
             document.getElementById("cart-total").textContent = money(subtotal + delivery);
-            document.getElementById("cart-perk").hidden = quantity === 0 || subtotal >= 25;
-            document.getElementById("perk-amount").textContent = money(25 - subtotal);
+            document.getElementById("cart-perk").hidden = quantity === 0 || subtotal >= 499;
+            document.getElementById("perk-amount").textContent = money(499 - subtotal);
         }
 
         document.addEventListener("click", event => {

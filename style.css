@@ -32,19 +32,35 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .delivery-location strong { margin-top: 2px; font-size: 12px; }
 .search-box { height: 42px; max-width: 500px; flex: 1; display: flex; align-items: center; gap: 11px; margin-left: auto; padding: 0 15px; border: 1px solid var(--line); border-radius: 5px; background: #fafbf9; color: var(--muted); }
 .search-box > span { font-size: 25px; line-height: 1; }
+	button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #dc8a43; outline-offset: 3px; }
 .search-box input { width: 100%; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
+	.search-box { height: 42px; max-width: 500px; flex: 1; display: flex; align-items: center; gap: 11px; margin-left: auto; padding: 0 15px; border: 1px solid var(--line); border-radius: 5px; background: #fffaf3; color: var(--muted); }
 .search-box input:focus-visible { outline: 0; }
+	.welcome-row { min-height: 285px; display: grid; grid-template-columns: 1fr 0.9fr; overflow: hidden; border-radius: 7px; background: #f5e8d6; }
 .cart-top { min-height: 41px; padding: 0 13px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 5px; background: white; font-size: 12px; font-weight: 700; cursor: pointer; }
 .cart-top > span:first-child { font-size: 17px; }
+	.welcome-description { max-width: 380px; margin: 14px 0 19px; color: #756153; font-size: 12px; line-height: 1.65; }
+	.delivery-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #756153; font-size: 10px; }
 .cart-count { min-width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); font-size: 10px; }
 main { max-width: 1320px; margin: auto; padding: 34px 32px 70px; }
+	.note-divider { width: 1px; height: 13px; margin: 0 4px; background: #d5c0a7; }
+	.welcome-photo { position: relative; min-height: 285px; background: #ead2b4 url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=88") center 48% / cover no-repeat; }
+	.welcome-photo::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(47 29 18 / 30%)); content: ""; }
 .welcome-row { min-height: 285px; display: grid; grid-template-columns: 1fr 0.9fr; overflow: hidden; border-radius: 7px; background: #e8efe7; }
+	.food-image-wrap { position: relative; height: 148px; overflow: hidden; background: #f1e4d3; }
 .welcome-copy { align-self: center; padding: 30px 9%; }
+	.food-rating { flex: 0 0 auto; color: #a96629; font-size: 9px; font-weight: 700; }
 .eyebrow { margin: 0 0 12px; color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: 1.15px; }
+	.food-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(66 42 25 / 10%); }
 .welcome-copy .eyebrow { display: flex; align-items: center; gap: 8px; }
+	.cart-empty > span { width: 39px; height: 39px; display: grid; place-items: center; margin-bottom: 10px; border-radius: 50%; background: #fbefdd; color: var(--green); font-size: 19px; }
 .welcome-copy .eyebrow span { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+	.cart-perk { display: flex; align-items: center; gap: 8px; margin-top: 12px; padding: 10px; border-radius: 3px; background: #fff2dd; color: #806748; font-size: 9px; }
+	.cart-perk > span:first-child { color: #c27432; }
 h1, h2, h3, p { margin-top: 0; }
+	.confirmation-dialog::backdrop { background: rgb(48 31 21 / 52%); backdrop-filter: blur(2px); }
 .welcome-copy h1 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: clamp(35px, 4vw, 52px); font-weight: 600; line-height: 1.04; letter-spacing: 0; }
+	.confirmation-mark { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 15px; border-radius: 50%; background: #fbefdd; color: var(--green); font-size: 24px; }
 .welcome-copy h1 em { color: var(--green); font-weight: 600; }
 .welcome-description { max-width: 380px; margin: 14px 0 19px; color: #647169; font-size: 12px; line-height: 1.65; }
 .delivery-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #68746d; font-size: 10px; }
