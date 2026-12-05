@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f7f3">
+    <title>CraveKart | Good food, right on time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#home" aria-label="CraveKart home"><span class="brand-mark">c</span> cravekart<span class="brand-period">.</span></a>
+        <div class="delivery-location"><span class="location-pin" aria-hidden="true">⌖</span><span><small>Delivering to</small><strong>Brooklyn, NY <span aria-hidden="true">⌄</span></strong></span></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search dishes or restaurants" aria-label="Search dishes"></label>
+        <button class="cart-top" id="cart-jump" type="button" aria-label="Jump to your cart"><span aria-hidden="true">♧</span><span>Cart</span><span class="cart-count" id="cart-count">0</span></button>
+    </header>
+
+    <main id="home">
+        <section class="welcome-row" aria-label="Welcome">
+            <div class="welcome-copy">
+                <p class="eyebrow"><span></span> GOOD FOOD, GOOD MOOD</p>
+                <h1>Find your new<br><em>favorite bite.</em></h1>
+                <p class="welcome-description">Little treats, big cravings. Your neighborhood's best is just a few clicks away.</p>
+                <div class="delivery-note"><span aria-hidden="true">◷</span> At your door in <strong>20–35 min</strong><span class="note-divider"></span><span aria-hidden="true">✦</span> Free delivery over $25</div>
+            </div>
+            <div class="welcome-photo" role="img" aria-label="Colorful spread of fresh food">
+                <div class="photo-tag"><span>✦</span> Made fresh, just for you</div>
+                <span class="photo-sticker">GOOD<br>THINGS<br>INSIDE</span>
+            </div>
+        </section>
+
+        <div class="content-layout">
+            <section class="menu-section" aria-labelledby="menu-heading">
+                <div class="section-heading">
+                    <div><p class="eyebrow">THE NEIGHBORHOOD FAVORITES</p><h2 id="menu-heading">What sounds good?</h2></div>
+                    <span class="dish-total" id="dish-total"></span>
+                </div>
+                <div class="category-list" id="category-list" aria-label="Filter by category"></div>
+                <div class="food-grid" id="food-grid" aria-live="polite"></div>
+                <p class="empty-results" id="empty-results" hidden>No dishes found. Try another search.</p>
+            </section>
+
+            <aside class="cart-panel" id="cart-panel" aria-labelledby="cart-heading">
+                <div class="cart-heading"><h2 id="cart-heading">Your order</h2><span class="cart-heading-count" id="cart-heading-count">0 items</span></div>
+                <div class="cart-items" id="cart-items"><div class="cart-empty"><span aria-hidden="true">♧</span><strong>Your cart is feeling light</strong><p>Add something delicious to get started.</p></div></div>
+                <div class="cart-footer" id="cart-footer" hidden>
+                    <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+                    <div class="cart-delivery"><span>Delivery</span><span id="delivery-cost">$2.99</span></div>
+                    <div class="cart-total"><span>Total</span><strong id="cart-total">$0.00</strong></div>
+                    <button class="checkout-button" id="checkout-open" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
+                    <p class="cart-footnote">Taxes calculated at checkout</p>
+                </div>
+                <div class="cart-perk" id="cart-perk"><span aria-hidden="true">✦</span><span>Add <strong id="perk-amount">$25.00</strong> more for <strong>free delivery</strong></span></div>
+            </aside>
+        </div>
+    </main>
+
+    <footer><span class="footer-brand">cravekart<span>.</span></span><span>Good food brings us together.</span><span>Made for your next favorite meal.</span></footer>
+
+    <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-heading">
+        <form class="checkout-form" id="checkout-form">
+            <div class="dialog-top"><div><p class="eyebrow">ALMOST THERE</p><h2 id="checkout-heading">Where to?</h2></div><button class="dialog-close" id="checkout-close" type="button" aria-label="Close checkout">×</button></div>
+            <p class="dialog-summary" id="dialog-summary"></p>
+            <label>Your name<input name="name" autocomplete="name" placeholder="Alex Morgan" required></label>
+            <label>Delivery address<input name="address" autocomplete="street-address" placeholder="123 Main Street, Apt 4" required></label>
+            <label>Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="(555) 123-4567" required></label>
+            <button class="checkout-button" type="submit">Place demo order <span aria-hidden="true">→</span></button>
+            <p class="demo-note">Demo checkout. No payment will be collected.</p>
+        </form>
+    </dialog>
+
+    <dialog class="checkout-dialog confirmation-dialog" id="confirmation-dialog" aria-labelledby="confirmation-heading">
+        <div class="confirmation-content"><span class="confirmation-mark" aria-hidden="true">✓</span><p class="eyebrow">ORDER CONFIRMED</p><h2 id="confirmation-heading">Good choice.</h2><p id="confirmation-message"></p><button class="checkout-button" id="confirmation-close" type="button">Back to the menu</button></div>
+    </dialog>
+
+    <script>
+        const dishes = [
+            { id: 1, name: "Crispy chicken burger", category: "Burgers", description: "Buttermilk chicken, slaw, house pickles", price: 13.5, rating: "4.9", time: "20 min", tag: "Bestseller", image: "photo-1568901346375-23c9450c58cd" },
+            { id: 2, name: "Margherita, wood-fired", category: "Pizza", description: "San Marzano tomato, fior di latte, basil", price: 16, rating: "4.8", time: "25 min", tag: "Fan favorite", image: "photo-1579751626657-72bc17010498" },
+            { id: 3, name: "Chili crunch dumplings", category: "Dumplings", description: "Pork & ginger, scallion, chili oil", price: 12, rating: "4.9", time: "18 min", tag: "", image: "photo-1563245372-f21724e3856d" },
+            { id: 4, name: "Green goddess bowl", category: "Salads", description: "Avocado, crispy chickpeas, herby dressing", price: 14.5, rating: "4.7", time: "15 min", tag: "Fresh pick", image: "photo-1512621776951-a57141f2eefd" },
+            { id: 5, name: "Truffle parmesan fries", category: "Sides", description: "Hand-cut potatoes, parmesan, truffle aioli", price: 8, rating: "4.8", time: "15 min", tag: "", image: "photo-1573080496219-bb080dd4f877" },
+            { id: 6, name: "Spicy miso ramen", category: "Noodles", description: "Slow-braised pork, jammy egg, chili tare", price: 17, rating: "4.9", time: "25 min", tag: "A little heat", image: "photo-1569718212165-3a8278d5f624" },
+            { id: 7, name: "Hot honey pepperoni", category: "Pizza", description: "Cup-and-char pepperoni, whipped ricotta", price: 18, rating: "4.8", time: "25 min", tag: "Popular", image: "photo-1628840042765-356cda07504e" },
+            { id: 8, name: "Smash burger & cheese", category: "Burgers", description: "Double patty, American cheese, secret sauce", price: 15, rating: "4.9", time: "20 min", tag: "", image: "photo-1550547660-d9450f859349" }
+        ];
+        const categories = ["All", "Burgers", "Pizza", "Dumplings", "Salads", "Noodles", "Sides"];
+        const cart = new Map();
+        let activeCategory = "All";
+        let searchTerm = "";
+        const money = amount => `$${amount.toFixed(2)}`;
+
+        function renderCategories() {
+            document.getElementById("category-list").innerHTML = categories.map(category => `
+                <button class="category-button${category === activeCategory ? " is-active" : ""}" type="button" aria-pressed="${category === activeCategory}" data-category="${category}">${category === "All" ? "Everything" : category}</button>
+            `).join("");
+        }
+
+        function renderDishes() {
+            const filtered = dishes.filter(dish => (activeCategory === "All" || dish.category === activeCategory) && `${dish.name} ${dish.description} ${dish.category}`.toLowerCase().includes(searchTerm));
+            document.getElementById("dish-total").textContent = `${filtered.length} dishes`;
+            document.getElementById("empty-results").hidden = filtered.length !== 0;
+            document.getElementById("food-grid").innerHTML = filtered.map(dish => `
+                <article class="food-card">
+                    <div class="food-image-wrap"><img class="food-image" src="https://images.unsplash.com/${dish.image}?auto=format&fit=crop&w=720&q=85" alt="${dish.name}" loading="lazy">${dish.tag ? `<span class="food-tag">${dish.tag}</span>` : ""}<span class="food-time">◷ ${dish.time}</span></div>
+                    <div class="food-details"><div class="food-title-row"><h3>${dish.name}</h3><span class="food-rating">★ ${dish.rating}</span></div><p>${dish.description}</p><div class="food-buy-row"><strong>${money(dish.price)}</strong><button class="add-button" type="button" data-add="${dish.id}" aria-label="Add ${dish.name} to cart">+</button></div></div>
+                </article>
+            `).join("");
+        }
+
+        function renderCart() {
+            const entries = [...cart.entries()];
+            const quantity = entries.reduce((sum, [, count]) => sum + count, 0);
+            const subtotal = entries.reduce((sum, [id, count]) => sum + dishes.find(dish => dish.id === id).price * count, 0);
+            const delivery = subtotal === 0 || subtotal >= 25 ? 0 : 2.99;
+            document.getElementById("cart-count").textContent = quantity;
+            document.getElementById("cart-heading-count").textContent = `${quantity} ${quantity === 1 ? "item" : "items"}`;
+            document.getElementById("cart-items").innerHTML = entries.length ? entries.map(([id, count]) => {
+                const dish = dishes.find(item => item.id === id);
+                return `<div class="cart-item"><img src="https://images.unsplash.com/${dish.image}?auto=format&fit=crop&w=120&h=120&q=75" alt="" loading="lazy"><div class="cart-item-info"><strong>${dish.name}</strong><span>${money(dish.price)}</span></div><div class="quantity-control"><button type="button" data-change="${id}" data-delta="-1" aria-label="Remove one ${dish.name}">−</button><span>${count}</span><button type="button" data-change="${id}" data-delta="1" aria-label="Add one ${dish.name}">+</button></div></div>`;
+            }).join("") : `<div class="cart-empty"><span aria-hidden="true">♧</span><strong>Your cart is feeling light</strong><p>Add something delicious to get started.</p></div>`;
+            document.getElementById("cart-footer").hidden = quantity === 0;
+            document.getElementById("cart-subtotal").textContent = money(subtotal);
+            document.getElementById("delivery-cost").textContent = delivery === 0 ? "Free" : money(delivery);
+            document.getElementById("cart-total").textContent = money(subtotal + delivery);
+            document.getElementById("cart-perk").hidden = quantity === 0 || subtotal >= 25;
+            document.getElementById("perk-amount").textContent = money(25 - subtotal);
+        }
+
+        document.addEventListener("click", event => {
+            const categoryButton = event.target.closest("[data-category]");
+            const addButton = event.target.closest("[data-add]");
+            const changeButton = event.target.closest("[data-change]");
+            if (categoryButton) {
+                activeCategory = categoryButton.dataset.category;
+                renderCategories();
+                renderDishes();
+            }
+            if (addButton) {
+                const id = Number(addButton.dataset.add);
+                cart.set(id, (cart.get(id) || 0) + 1);
+                renderCart();
+                addButton.classList.add("just-added");
+                window.setTimeout(() => addButton.classList.remove("just-added"), 350);
+            }
+            if (changeButton) {
+                const id = Number(changeButton.dataset.change);
+                const nextCount = (cart.get(id) || 0) + Number(changeButton.dataset.delta);
+                if (nextCount > 0) cart.set(id, nextCount);
+                else cart.delete(id);
+                renderCart();
+            }
+        });
+
+        document.getElementById("search-input").addEventListener("input", event => {
+            searchTerm = event.target.value.trim().toLowerCase();
+            renderDishes();
+        });
+        document.getElementById("cart-jump").addEventListener("click", () => document.getElementById("cart-panel").scrollIntoView({ behavior: "smooth", block: "center" }));
+
+        const checkoutDialog = document.getElementById("checkout-dialog");
+        document.getElementById("checkout-open").addEventListener("click", () => {
+            const totalItems = [...cart.values()].reduce((sum, count) => sum + count, 0);
+            document.getElementById("dialog-summary").textContent = `${totalItems} ${totalItems === 1 ? "item" : "items"} in your order · ${document.getElementById("cart-total").textContent} total`;
+            checkoutDialog.showModal();
+        });
+        document.getElementById("checkout-close").addEventListener("click", () => checkoutDialog.close());
+        document.getElementById("checkout-form").addEventListener("submit", event => {
+            event.preventDefault();
+            const name = new FormData(event.currentTarget).get("name").trim();
+            checkoutDialog.close();
+            document.getElementById("confirmation-message").textContent = `Thanks, ${name}! Your order is being prepared. (This is a demo, so nothing will be delivered.)`;
+            document.getElementById("confirmation-dialog").showModal();
+            cart.clear();
+            renderCart();
+            event.currentTarget.reset();
+        });
+        document.getElementById("confirmation-close").addEventListener("click", () => document.getElementById("confirmation-dialog").close());
+
+        renderCategories();
+        renderDishes();
+        renderCart();
+    </script>
+</body>
+</html>
