@@ -102,8 +102,8 @@ function CartDrawer({ cart, onClose, onQuantityChange }) {
   );
 }
 
-// TODO: replace with the official business number (digits only, with country code) once provided.
-const WHATSAPP_NUMBER = "";
+// Official CraveKart business number (digits only, with country code).
+const WHATSAPP_NUMBER = "917417834569";
 
 function WhatsAppFab() {
   const hasNumber = Boolean(WHATSAPP_NUMBER);
