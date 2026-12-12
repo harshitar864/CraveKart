@@ -2291,3 +2291,134 @@ button:disabled {
     justify-self: start;
   }
 }
+
+/* --- CraveKart hero logo & tagline --- */
+
+.hero-logo-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.hero-logo-name {
+  color: var(--deep-purple);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.hero-logo-name span {
+  color: var(--purple-hover);
+}
+
+.crave-logo {
+  flex: 0 0 auto;
+  filter: drop-shadow(0 6px 14px rgb(124 92 191 / 30%));
+}
+
+.hero-tagline {
+  line-height: 1.15;
+}
+
+.hero-tagline em {
+  color: var(--purple-hover);
+}
+
+/* --- Two-section menu --- */
+
+.menu-section {
+  margin-bottom: 34px;
+}
+
+.menu-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.menu-section-heading h2 {
+  margin: 0;
+  color: var(--deep-purple);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.menu-section-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* --- Thank You page --- */
+
+.thankyou-page {
+  display: flex;
+  justify-content: center;
+}
+
+.thankyou-panel {
+  width: min(560px, 100%);
+  padding: 44px 36px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 12px 34px rgb(75 46 111 / 10%);
+  text-align: center;
+}
+
+.thankyou-mark {
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--deep-purple);
+  color: #fff;
+  font-size: 28px;
+  animation: thankyou-pop .5s cubic-bezier(.2, 1.4, .4, 1);
+}
+
+@keyframes thankyou-pop {
+  0% { transform: scale(.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.thankyou-panel h1 {
+  margin: 8px 0 14px;
+  color: var(--deep-purple);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.thankyou-message {
+  margin: 0 auto 16px;
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.thankyou-order-ref {
+  margin: 0 0 24px;
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.thankyou-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.thankyou-actions .form-submit {
+  width: auto;
+  cursor: pointer;
+}
+

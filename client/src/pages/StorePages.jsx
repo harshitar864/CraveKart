@@ -20,6 +20,43 @@ const CATEGORY_DETAILS = {
   "Chinese Specials": { symbol: "🥡", description: "Wok-fired street-food favorites." },
 };
 
+function CraveKartLogo({ size = 64 }) {
+  return (
+    <svg
+      className="crave-logo"
+      width={size}
+      height={size}
+      viewBox="0 0 64 64"
+      role="img"
+      aria-label="CraveKart logo"
+    >
+      <defs>
+        <linearGradient id="ckLogoGradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#c9a7ec" />
+          <stop offset="100%" stopColor="#7c5cbf" />
+        </linearGradient>
+      </defs>
+      <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#ckLogoGradient)" />
+      <path
+        d="M18 24h26a2 2 0 0 1 1.95 2.45l-2.6 11A4 4 0 0 1 39.45 40H26.5a4 4 0 0 1-3.9-3.1L19.5 24"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <circle cx="27" cy="47" r="3.4" fill="#fff" />
+      <circle cx="38" cy="47" r="3.4" fill="#fff" />
+      <path
+        d="M28 17c0-2.2 1.8-3 1.8-5M33 18c0-3 2.4-3.6 2.4-6M38 17c0-2.2 1.8-3 1.8-5"
+        stroke="#ffe9b8"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        fill="none"
+      />
+    </svg>
+  );
+}
+
 function PageIntro({ eyebrow, title, description, children }) {
   return (
     <div className="page-intro">
@@ -64,8 +101,12 @@ export function HomePage({
     <main>
       <section className="welcome-row">
         <div className="welcome-copy">
-          <p className="eyebrow"><span className="eyebrow-dot" /> STREET FOOD, MADE WITH LOVE</p>
-          <h1>Your cravings,<br /><em>our kind of spice.</em></h1>
+          <div className="hero-logo-row">
+            <CraveKartLogo size={72} />
+            <span className="hero-logo-name">CraveKart<span>.</span></span>
+          </div>
+          <p className="eyebrow"><span className="eyebrow-dot" /> GHAR JAISA SWAAD, HAR ROZ</p>
+          <h1 className="hero-tagline">Ghar jaisa swaad,<br /><em>har roz.</em></h1>
           <p className="welcome-description">
             From steaming momos to masala fries, your favorite local flavors are just around the corner.
           </p>
@@ -75,7 +116,7 @@ export function HomePage({
             <span aria-hidden="true">✦</span> Free delivery over ₹499
           </div>
           <div className="hero-actions">
-            <Link className="primary-link" to="/menu">Explore the menu <span aria-hidden="true">→</span></Link>
+            <Link className="primary-link" to="/menu">Explore Our Menu <span aria-hidden="true">→</span></Link>
           </div>
         </div>
         <div className="welcome-photo">
@@ -159,6 +200,19 @@ export function MenuPage({
   onRetry,
   onAdd,
 }) {
+  const FAST_FOOD_CATEGORIES = [
+    "Momos", "Pizza", "Burger", "French Fries", "Chowmein", "Spring Rolls",
+    "Sandwich", "Cold Drinks", "Potato Specials", "Juices", "Garlic Bread",
+    "Pasta", "Chinese Specials", "Snacks",
+  ];
+
+  function splitMenu(list) {
+    return {
+      fastFood: list.filter((food) => FAST_FOOD_CATEGORIES.includes(food.category)),
+      dailyMeals: list.filter((food) => !FAST_FOOD_CATEGORIES.includes(food.category)),
+    };
+  }
+
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategory = searchParams.get("category") ?? "All";
   const query = searchParams.get("search") ?? "";
@@ -170,6 +224,7 @@ export function MenuPage({
       .includes(normalizedQuery);
     return matchesCategory && matchesSearch;
   });
+  const { fastFood, dailyMeals } = splitMenu(visibleFoods);
 
   function selectCategory(category) {
     const nextParams = new URLSearchParams(searchParams);
@@ -215,9 +270,30 @@ export function MenuPage({
       {catalogStatus !== "ready" ? (
         <CatalogFeedback status={catalogStatus} error={catalogError} onRetry={onRetry} />
       ) : visibleFoods.length ? (
-        <div className="food-grid">
-          {visibleFoods.map((food) => <FoodCard key={food.id} food={food} onAdd={onAdd} />)}
-        </div>
+        <>
+          {fastFood.length > 0 && (
+            <section className="menu-section" aria-label="CraveKart Fast Food">
+              <div className="menu-section-heading">
+                <h2>CraveKart Fast Food</h2>
+                <p>Street favorites, wok-fired and crispy — {fastFood.length} {fastFood.length === 1 ? "dish" : "dishes"}.</p>
+              </div>
+              <div className="food-grid">
+                {fastFood.map((food) => <FoodCard key={food.id} food={food} onAdd={onAdd} />)}
+              </div>
+            </section>
+          )}
+          {dailyMeals.length > 0 && (
+            <section className="menu-section" aria-label="CraveKart Daily Meals">
+              <div className="menu-section-heading">
+                <h2>CraveKart Daily Meals</h2>
+                <p>Comforting, home-style plates for every day — {dailyMeals.length} {dailyMeals.length === 1 ? "dish" : "dishes"}.</p>
+              </div>
+              <div className="food-grid">
+                {dailyMeals.map((food) => <FoodCard key={food.id} food={food} onAdd={onAdd} />)}
+              </div>
+            </section>
+          )}
+        </>
       ) : (
         <div className="empty-state">
           <span aria-hidden="true">⌕</span>

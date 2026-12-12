@@ -251,7 +251,7 @@ export function PaymentPage({ cart, onOrderPlaced, onOrderComplete }) {
         paymentMethod: method,
       });
       setOrderPlaced(true);
-      navigate(`/orders/${order.id}`, { replace: true });
+      navigate("/thank-you", { replace: true, state: { orderId: order.id } });
       onOrderComplete();
     } catch (requestError) {
       setError(requestError instanceof Error ? requestError.message : "Could not place your demo order.");
@@ -285,6 +285,36 @@ export function PaymentPage({ cart, onOrderPlaced, onOrderComplete }) {
         </form>
         <OrderSummary cart={cart} />
       </div>
+    </main>
+  );
+}
+
+export function ThankYouPage({ order }) {
+  const navigate = useNavigate();
+
+  function orderAgain() {
+    navigate("/menu");
+  }
+
+  return (
+    <main className="page-main thankyou-page">
+      <section className="thankyou-panel">
+        <span className="thankyou-mark" aria-hidden="true">✓</span>
+        <p className="eyebrow">ORDER PLACED SUCCESSFULLY</p>
+        <h1>Thank you for ordering from CraveKart!</h1>
+        <p className="thankyou-message">
+          We're so grateful you chose us. Your meal is being prepared with the same
+          love and care you'd find at home — ghar jaisa swaad, har roz. We can't wait
+          to serve you again soon!
+        </p>
+        {order && (
+          <p className="thankyou-order-ref">Order <strong>#{order.id.slice(-8).toUpperCase()}</strong> · {formatPrice(order.total)}</p>
+        )}
+        <div className="thankyou-actions">
+          <button className="primary-link form-submit" type="button" onClick={orderAgain}>Order Again</button>
+          <Link className="secondary-link" to={`/orders/${order?.id ?? ""}`}>Track your order</Link>
+        </div>
+      </section>
     </main>
   );
 }

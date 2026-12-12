@@ -42,6 +42,7 @@ import {
   PaymentPage,
   ProfilePage,
   SignupPage,
+  ThankYouPage,
 } from "./pages/CustomerPages.jsx";
 import {
   CategoriesPage,
@@ -87,6 +88,7 @@ function AppContent() {
   const { user } = useAuth();
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [lastOrder, setLastOrder] = useState(null);
   const [foods, setFoods] = useState(DEMO_FOODS);
   const [categories, setCategories] = useState(() => createDemoCategories(DEMO_FOODS));
   const [orders, setOrders] = useState(DEMO_ORDERS);
@@ -149,6 +151,7 @@ function AppContent() {
       createdAt: new Date().toISOString(),
     };
     setOrders((current) => [order, ...current]);
+    setLastOrder(order);
     return order;
   }
 
@@ -210,6 +213,7 @@ function AppContent() {
           path="orders/:orderId"
           element={<ProtectedCustomerRoute><OrderTrackingPage orders={orders} /></ProtectedCustomerRoute>}
         />
+        <Route path="thank-you" element={<ThankYouPage order={lastOrder} />} />
         <Route path="profile" element={<ProtectedCustomerRoute><ProfilePage orders={customerOrders} /></ProtectedCustomerRoute>} />
         <Route path="login" element={<LoginPage />} />
         <Route path="signup" element={<SignupPage />} />
