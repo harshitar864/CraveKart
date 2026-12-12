@@ -51,6 +51,8 @@ import {
   MenuPage,
   NotFoundPage,
 } from "./pages/StorePages.jsx";
+import { MealSchedulePage } from "./pages/MealSchedulePage.jsx";
+import { ReviewsSection } from "./pages/ReviewsSection.jsx";
 import "./App.css";
 import "./Admin.css";
 
@@ -192,8 +194,9 @@ function AppContent() {
           />
         }
       >
-        <Route index element={<HomePage {...sharedPageProps} offers={offers} />} />
+        <Route index element={<HomePage {...sharedPageProps} offers={offers} reviewsSlot={<ReviewsSection foods={foods} />} />} />
         <Route path="menu" element={<MenuPage {...sharedPageProps} />} />
+        <Route path="meal-schedule" element={<MealSchedulePage foods={foods} />} />
         <Route path="categories" element={<CategoriesPage {...sharedPageProps} />} />
         <Route
           path="food/:foodId"

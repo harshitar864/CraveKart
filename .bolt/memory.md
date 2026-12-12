@@ -3,33 +3,39 @@
 ## Product intent & audience
 
 - **CraveKart** — food ordering web app (client-side demo flow, in-memory data; no backend wired into client yet; `server/` is a separate Express app not called by the demo flow).
-- Audience: everyday Indian food customers — mix of home-style meals (dosa, idli, paneer roll) and street/fast food (momos, pizza, burgers, fries, noodles).
-- Tagline: "Ghar jaisa swaad, har roz" (Hindi, home-style comfort positioning).
+- Audience: everyday Indian food customers — home-style meals (dosa, idli, paneer roll) plus street/fast food (momos, pizza, burgers, fries, noodles).
+- Tagline: "Ghar jaisa swaad, har roz" — echoed on hero and Thank You page.
+- No fake content allowed: reviews must come only from real in-app submissions; order statuses must reflect actual state — no seeded/fake data.
 
 ## Brand personality & voice
 
-- Warm, homely, premium-casual. Echoes the tagline on key screens (hero, Thank You page) for brand recall.
-- Friendly appreciation tone post-order.
+- Warm, homely, premium-casual; friendly appreciation tone post-order.
+- Order tracking rewritten to use human, customer-friendly language instead of bare/admin status labels.
 
 ## Visual design & UX direction
 
-- **Theme**: premium lavender + cream. Warm cream backgrounds, lavender and deep-plum accents; purple-gradient used in brand assets.
-- **Logo**: custom CraveKart emblem — purple-gradient kart mark, unique to the site.
-- Typography/spacing follow existing stylesheet conventions (new styles appended to `App.css`; theme via CSS variables).
+- Premium lavender + cream theme: cream backgrounds, lavender/deep-plum accents, purple-gradient brand assets; custom kart logo emblem. New styles appended to `App.css` via CSS variables — new features must match this theme.
+- Floating WhatsApp support button (green, brand-typical) on all customer pages; opens chat with a pre-filled "I'd like to place an order" message.
+- Reviews section on Home with live average score; empty state shows an honest "be the first reviewer" message (starts empty by design).
+- Tracking page: friendlier empty/not-found screen with quick links home/menu.
 
 ## Decisions, constraints & rationale
 
-- **Do not delete or break existing features** — cart, checkout, admin panel, sign in/sign up, tracking all preserved. Changes are redesign + new screens only.
-- **Three connected screens**:
-  1. **Welcome** (`Home` in `StorePages.jsx`): redesigned hero with logo, tagline headline, "Explore Our Menu" button → menu.
-  2. **Menu**: split into two distinct sections — "CraveKart Fast Food" and "CraveKart Daily Meals". Food names, photos, prices, size options, Add to Cart unchanged; category filters and search still apply across both sections.
-  3. **Thank You** (`/thank-you`, new): shown after successful payment (payment page navigates here instead of tracking page). Shows order number, total, pop-in check mark, "Order Again" button (returns to menu with fresh cart) and order-tracking link. Old tracking page (`/orders/:id`) still reachable from profile.
-- **Architecture notes**: routes in `client/src/App.jsx` with shared `StoreLayout` + cart drawer; cart is in-memory React state in `AppContent`; admin routes gated by demo admin sign-in; all data from `client/src/data/demoData.js`.
-- Verification step: install deps in `client/` and ensure clean build after changes.
+- **Do not delete or break existing features** — cart, checkout, admin panel, sign in/sign up, tracking all preserved; changes are redesign + additive screens.
+- **Connected screens**: Welcome (redesigned hero, "Explore Our Menu" → menu), Menu (split into "CraveKart Fast Food" and "CraveKart Daily Meals"; names/photos/prices/sizes/Add to Cart unchanged; filters + search span both), Thank You (`/thank-you` after payment; order number, total, pop-in check, "Order Again" resets cart, tracking link).
+- **New features added**:
+  - **Daily Meal Schedule** (`Meal Schedule` page, linked in nav + footer): pick a real Daily Meals dish, Lunch/Dinner slot, optional note (e.g. "less spicy") per weekday; saved on-device (localStorage-style persistence).
+  - **Reviews & Ratings**: Home section; signed-in customers submit dish + star rating + text; only genuine device-local submissions shown.
+  - **Order Tracking**: `orders/:id` rewritten customer-friendly; no sign-in required to check a delivery; fixed Thank You link so missing order data can't produce an empty path.
+  - **WhatsApp button**: floating in `StoreLayout`; currently uses a **placeholder store number** — awaiting the user's real WhatsApp number to swap in.
+- Architecture: routes in `client/src/App.jsx`, shared `StoreLayout` + cart drawer, cart in React state in `AppContent`, admin gated by demo sign-in, data from `client/src/data/demoData.js`.
+- Fixed a broken closing-tag typo encountered in a schedule-related file.
+- Verification habit: reinstall deps in `client/` (they can reset) and ensure a clean build after changes.
 
 ## Open questions & assumptions
 
-- No Supabase/client-backend integration yet — full flow runs on demo data; persistence may be needed later.
-- Payment flow appears demo-level; real gateway integration is unaddressed.
-- Admin panel and auth remain on demo sign-in; production auth approach unresolved.
-- User was shown the plan but skipped explicit approval — confirm no further structural changes without a plan first.
+- Placeholder WhatsApp number in use — needs the real store number.
+- No Supabase/client-backend integration; meal schedules and reviews persist only on-device.
+- Payment flow is demo-level; real gateway integration unaddressed.
+- Admin/auth remain on demo sign-in; production auth unresolved.
+- Review data, like orders, is not shared across devices or users — acceptable until a backend exists.

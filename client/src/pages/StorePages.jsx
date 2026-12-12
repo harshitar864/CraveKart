@@ -87,6 +87,7 @@ export function HomePage({
   foods,
   categories,
   offers = [],
+  reviewsSlot = null,
   catalogStatus,
   catalogError,
   onRetry,
@@ -188,6 +189,8 @@ export function HomePage({
           ) : <p className="empty-copy">Our menu is being refreshed. Please check back soon.</p>
         )}
       </section>
+
+      {reviewsSlot}
     </main>
   );
 }

@@ -2422,3 +2422,288 @@ button:disabled {
   cursor: pointer;
 }
 
+/* --- Daily Meal Schedule --- */
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.schedule-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 6px 18px rgb(75 46 111 / 7%);
+}
+
+.schedule-card h2 {
+  margin: 0 0 12px;
+  color: var(--deep-purple);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.schedule-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.schedule-card select,
+.schedule-card input[type="text"] {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.schedule-slot {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.schedule-slot-option {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+  cursor: pointer;
+}
+
+.schedule-slot-option:has(input:checked) {
+  border-color: var(--purple-hover);
+  background: var(--soft);
+  color: var(--deep-purple) !important;
+}
+
+.schedule-slot-option input {
+  accent-color: var(--deep-purple);
+}
+
+.schedule-price {
+  margin: 0;
+  color: var(--purple-hover);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.schedule-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.schedule-actions .form-submit {
+  width: auto;
+  cursor: pointer;
+}
+
+/* --- Reviews & Ratings --- */
+
+.reviews-average {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.reviews-average strong {
+  color: var(--deep-purple);
+  font-size: 24px;
+}
+
+.reviews-average small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.review-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: #d9d2e4;
+  font-size: 14px;
+}
+
+.review-stars .is-filled {
+  color: #e0a52a;
+}
+
+.review-star-input {
+  position: relative;
+  cursor: pointer;
+}
+
+.review-star-input input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.review-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 5px 16px rgb(75 46 111 / 6%);
+}
+
+.review-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.review-card-head strong {
+  color: var(--deep-purple);
+  font-size: 12px;
+}
+
+.review-card-head small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.review-dish {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.review-dish a {
+  color: var(--purple-hover);
+  font-weight: 700;
+}
+
+.review-comment {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.review-form {
+  max-width: 520px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--soft);
+}
+
+.review-form h3 {
+  margin: 0 0 14px;
+  color: var(--deep-purple);
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.review-form textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  resize: vertical;
+}
+
+/* --- Friendly tracking --- */
+
+.tracking-friendly-message {
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--deep-purple);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.tracking-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* --- WhatsApp floating button --- */
+
+.whatsapp-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgb(37 211 102 / 38%);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.whatsapp-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgb(37 211 102 / 48%);
+}
+
+.whatsapp-fab svg {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 700px) {
+  .whatsapp-fab span {
+    display: none;
+  }
+
+  .whatsapp-fab {
+    right: 16px;
+    bottom: 16px;
+    padding: 14px;
+  }
+}
+
+

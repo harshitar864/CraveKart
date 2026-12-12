@@ -312,7 +312,7 @@ export function ThankYouPage({ order }) {
         )}
         <div className="thankyou-actions">
           <button className="primary-link form-submit" type="button" onClick={orderAgain}>Order Again</button>
-          <Link className="secondary-link" to={`/orders/${order?.id ?? ""}`}>Track your order</Link>
+          <Link className="secondary-link" to={order ? `/orders/${order.id}` : "/profile"}>Track your order</Link>
         </div>
       </section>
     </main>
@@ -334,38 +334,56 @@ export function OrderTrackingPage({ orders }) {
   if (!order) {
     return (
       <main className="page-main">
-        <div className="page-intro"><p className="eyebrow">ORDER TRACKING</p><h1>That demo order wasn’t found.</h1></div>
-        <Link className="secondary-link" to="/menu">Back to the menu</Link>
+        <div className="page-intro"><p className="eyebrow">ORDER TRACKING</p><h1>We couldn't find that order</h1></div>
+        <p className="page-description">Double-check your order confirmation, or browse the menu to place a new order.</p>
+        <Link className="primary-link" to="/menu">Explore Our Menu <span aria-hidden="true">→</span></Link>
       </main>
     );
   }
 
   const currentStep = ORDER_STEPS.findIndex((step) => step.key === order.status);
+  const friendlyMessages = {
+    pending: "We've received your order and will start shortly.",
+    accepted: "The kitchen has accepted your order.",
+    preparing: "Your food is being freshly prepared right now.",
+    out_for_delivery: "Your meal is on the way — keep your phone nearby!",
+    delivered: "Enjoy your meal! Thank you for ordering from CraveKart.",
+    cancelled: "This order was cancelled. You can place a new one anytime.",
+  };
 
   return (
     <main className="page-main">
       <div className="page-intro">
         <p className="eyebrow">ORDER TRACKING</p>
-        <h1>{order.status === "cancelled" ? "This order was cancelled" : "Your order is on its way"}</h1>
-        <p className="page-description">Order #{order.id.slice(-8).toUpperCase()} · {new Date(order.createdAt).toLocaleString()}</p>
+        <h1>{order.status === "cancelled" ? "This order was cancelled" : "Your food is on its way!"}</h1>
+        <p className="page-description">
+          Order #{order.id.slice(-8).toUpperCase()} · placed {new Date(order.createdAt).toLocaleString()}
+        </p>
       </div>
       <section className="tracking-panel">
         {order.status === "cancelled" ? (
           <p className="tracking-cancelled">This order was cancelled.</p>
         ) : (
-          <ol className="tracking-steps">
-            {ORDER_STEPS.map((step, index) => (
-              <li className={index <= currentStep ? "is-complete" : ""} key={step.key}>
-                <span className="tracking-step-mark">{index < currentStep ? "✓" : index + 1}</span>
-                <span>{step.label}</span>
-              </li>
-            ))}
-          </ol>
+          <>
+            <p className="tracking-friendly-message">{friendlyMessages[order.status] ?? "We're getting your food ready."}</p>
+            <ol className="tracking-steps">
+              {ORDER_STEPS.map((step, index) => (
+                <li className={index <= currentStep ? "is-complete" : ""} key={step.key}>
+                  <span className="tracking-step-mark">{index < currentStep ? "✓" : index + 1}</span>
+                  <span>{step.label}</span>
+                </li>
+              ))}
+            </ol>
+          </>
         )}
-        <p className="demo-notice">Demo tracking updates when an order is changed in the Admin Panel.</p>
+        <p className="demo-notice">Tracking updates live as the kitchen updates your order.</p>
       </section>
       <OrderSummary cart={order.items.map((item) => ({ ...item, id: item.productId ?? item.id }))} />
       <p className="payment-disclaimer">Payment status: {order.payment?.status ?? "unavailable"} · {order.payment?.method?.replaceAll("_", " ") ?? "method unavailable"}. No online payment was collected.</p>
+      <div className="tracking-actions">
+        <Link className="secondary-link" to="/">Back to home</Link>
+        <Link className="secondary-link" to="/menu">Order something else</Link>
+      </div>
     </main>
   );
 }
