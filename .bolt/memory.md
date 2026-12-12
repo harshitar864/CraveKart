@@ -15,7 +15,7 @@
 ## Visual design & UX direction
 
 - Premium lavender + cream theme: cream backgrounds, lavender/deep-plum accents, purple-gradient brand assets; custom kart logo emblem. New styles appended to `App.css` via CSS variables — new features must match this theme.
-- Floating WhatsApp support button (green, brand-typical) on all customer pages; opens chat with a pre-filled "I'd like to place an order" message.
+- Floating WhatsApp support button on all customer pages via `WhatsAppFab` in `StoreLayout`; currently a **disabled, muted gray-green "WhatsApp — coming soon" state** (non-clickable, opens no chat). When the official business number is provided, it activates with a pre-filled "I'd like to place an order" message in a new tab — no chat-flow rebuild needed.
 - Reviews section on Home with live average score; empty state shows an honest "be the first reviewer" message (starts empty by design).
 - Tracking page: friendlier empty/not-found screen with quick links home/menu.
 
@@ -27,14 +27,14 @@
   - **Daily Meal Schedule** (`Meal Schedule` page, linked in nav + footer): pick a real Daily Meals dish, Lunch/Dinner slot, optional note (e.g. "less spicy") per weekday; saved on-device (localStorage-style persistence).
   - **Reviews & Ratings**: Home section; signed-in customers submit dish + star rating + text; only genuine device-local submissions shown.
   - **Order Tracking**: `orders/:id` rewritten customer-friendly; no sign-in required to check a delivery; fixed Thank You link so missing order data can't produce an empty path.
-  - **WhatsApp button**: floating in `StoreLayout`; currently uses a **placeholder store number** — awaiting the user's real WhatsApp number to swap in.
+- **WhatsApp number policy (user-mandated)**: never use demo, random, or placeholder phone numbers. The button stays disabled until the user supplies their official business number.
 - Architecture: routes in `client/src/App.jsx`, shared `StoreLayout` + cart drawer, cart in React state in `AppContent`, admin gated by demo sign-in, data from `client/src/data/demoData.js`.
 - Fixed a broken closing-tag typo encountered in a schedule-related file.
 - Verification habit: reinstall deps in `client/` (they can reset) and ensure a clean build after changes.
 
 ## Open questions & assumptions
 
-- Placeholder WhatsApp number in use — needs the real store number.
+- Official WhatsApp business number not yet provided — button remains disabled until then.
 - No Supabase/client-backend integration; meal schedules and reviews persist only on-device.
 - Payment flow is demo-level; real gateway integration unaddressed.
 - Admin/auth remain on demo sign-in; production auth unresolved.
